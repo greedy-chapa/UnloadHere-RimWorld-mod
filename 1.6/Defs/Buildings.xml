@@ -23,6 +23,7 @@
 		<designationCategory>Misc</designationCategory>
 		<uiOrder>2010</uiOrder>
 		<passability>Standable</passability>
+		<canOverlapZones>true</canOverlapZones>
 		<building>
 			<sowTag>SupportPlantsOnly</sowTag>
 			<canPlaceOverImpassablePlant>false</canPlaceOverImpassablePlant>

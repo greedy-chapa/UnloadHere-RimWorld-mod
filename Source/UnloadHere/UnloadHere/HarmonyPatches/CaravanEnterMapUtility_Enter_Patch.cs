@@ -15,8 +15,8 @@ namespace ChapaGriff_UnloadHere
 		public static bool Prefix(Caravan caravan, Map map, Func<Pawn, IntVec3> spawnCellGetter, ref List<Pawn> ___tmpPawns, CaravanDropInventoryMode dropInventoryMode = CaravanDropInventoryMode.DoNotDrop, bool draftColonists = false)
 		{
 			var traverse = Traverse.Create(typeof(CaravanEnterMapUtility));
-            ___tmpPawns.Clear();
-            ___tmpPawns.AddRange(caravan.PawnsListForReading);
+			___tmpPawns.Clear();
+			___tmpPawns.AddRange(caravan.PawnsListForReading);
 
 			Building_PassengerShuttle shuttle = caravan.Shuttle;
 			if (shuttle != null)
@@ -30,11 +30,14 @@ namespace ChapaGriff_UnloadHere
 			}
 			if (shuttle != null)
 			{
-				if (!CellFinder.TryFindRandomCellNear(___tmpPawns.RandomElement().Position, map, 10, (IntVec3 c) => RoyalTitlePermitWorker_CallShuttle.ShuttleCanLandHere(c, map), out var result))
+				if (!CellFinder.TryFindRandomCellNear(___tmpPawns.RandomElement().Position, map, 20, (IntVec3 c) => RoyalTitlePermitWorker_CallShuttle.ShuttleCanLandHere(c, map), out var result) && !CellFinder.TryFindRandomCell(map, (IntVec3 c) => RoyalTitlePermitWorker_CallShuttle.ShuttleCanLandHere(c, map), out result))
 				{
 					result = ___tmpPawns.RandomElement().Position;
 				}
-				GenPlace.TryPlaceThing(shuttle, result, map, ThingPlaceMode.Near);
+				if (!GenPlace.TryPlaceThing(shuttle, result, map, ThingPlaceMode.Near))
+				{
+					Log.Error("Failed to find a location to place the shuttle for caravan.");
+				}
 				CaravanShuttleUtility.LoadCaravanItemsIntoContainer(___tmpPawns, shuttle.TransporterComp.innerContainer);
 			}
 

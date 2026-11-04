@@ -1,7 +1,6 @@
 ﻿using HarmonyLib;
 using System.Collections.Generic;
 using System.Linq;
-using UnityEngine;
 using Verse;
 using Verse.AI;
 
@@ -22,7 +21,7 @@ namespace ChapaGriff_UnloadHere
 				{
 					defaultLabel = "ChapaGriff_UH.UnloadSelf".Translate(),
 					defaultDesc = "ChapaGriff_UH.UnloadSelf_Description".Translate(),
-					icon = ContentFinder<Texture2D>.Get("ChapaGriff.UnloadHere/UnloadGizmo"),
+					icon = ContentFinder<UnityEngine.Texture2D>.Get("ChapaGriff.UnloadHere/UnloadGizmo"),
 					action = delegate
 					{
 						pawn.jobs.StopAll();

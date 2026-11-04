@@ -28,7 +28,7 @@ namespace ChapaGriff_UnloadHere
 		public override bool TryMakePreToilReservations(bool errorOnFailed) => pawn.Reserve(pawn, job, errorOnFailed: errorOnFailed);
 		protected override IEnumerable<Toil> MakeNewToils()
 		{
-            //i often use delegates intead of direct references to avoid cases when UnloadingMapComponent (unloadingUtility) isn't initialized and we try to indirectly refer to it
+            //i often use delegates intead of direct references to avoid cases when UnloadingMapComponent isn't initialized and we try to indirectly refer to it
             yield return new Toil()
 			{
 				initAction = delegate { TaskList?.StartNextTask(); }

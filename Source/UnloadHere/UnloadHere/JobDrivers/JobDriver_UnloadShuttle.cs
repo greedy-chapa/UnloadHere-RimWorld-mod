@@ -23,10 +23,10 @@ namespace ChapaGriff_UnloadHere
 		{
 			if (ModsConfig.IsActive("ludeon.rimworld.odyssey"))
 			{
-				foreach (var option in MakeNewToilsForShuttle()) yield return option;
+				foreach (var option in MakeNewToilsForOdyssey()) yield return option;
 			}
 		}
-		private IEnumerable<Toil> MakeNewToilsForShuttle()
+		private IEnumerable<Toil> MakeNewToilsForOdyssey()
 		{
 			var Shuttle = ThShuttle as Building_PassengerShuttle;
 			yield return new Toil()

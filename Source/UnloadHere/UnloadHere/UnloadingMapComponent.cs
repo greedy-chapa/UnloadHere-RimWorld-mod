@@ -119,7 +119,7 @@ namespace ChapaGriff_UnloadHere
 						return;
 					}
 				}
-				Log.Message($"[UnloadHere] UNLOADING STARTS. Spots: {spots.Count}. Pawns: {pawns.Count}");
+				Log.Message($"[UnloadHere] UNLOADING STARTS. Spots: {spots.Count}. Pawns: {pawns.Count}. Shuttle: {shuttle?.Label ?? "(no)"}");
 				var colonists = new List<Pawn>();
 				var ropees = new List<Pawn>();
 				var packRopees = new List<Pawn>(); //if an animal is on this list, it also must be on 'ropees' list

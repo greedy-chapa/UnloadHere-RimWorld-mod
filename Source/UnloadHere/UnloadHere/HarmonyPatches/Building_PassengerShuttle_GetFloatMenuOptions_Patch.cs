@@ -17,10 +17,10 @@ namespace ChapaGriff_UnloadHere
 			foreach (var option in options) yield return option;
 			if (ModsConfig.IsActive("ludeon.rimworld.odyssey"))
 			{
-				foreach (var option in GetFloatMenuOptionsForShuttle(thing, selPawn)) yield return option;
+				foreach (var option in GetFloatMenuOptionsForOdyssey(thing, selPawn)) yield return option;
 			}
 		}
-		private static IEnumerable<FloatMenuOption> GetFloatMenuOptionsForShuttle(ThingWithComps thing, Pawn selPawn)
+		private static IEnumerable<FloatMenuOption> GetFloatMenuOptionsForOdyssey(ThingWithComps thing, Pawn selPawn)
 		{
 			if (thing is Building_PassengerShuttle shuttle && shuttle.Spawned && shuttle.ShuttleComp.IsPlayerShuttle)
 			{
